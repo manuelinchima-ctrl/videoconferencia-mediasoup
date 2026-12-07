@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videoconferencia Mediasoup</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #111827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px;
+    }
+
+    input, button {
+      padding: 12px;
+      border-radius: 7px;
+      border: none;
+    }
+
+    button {
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    #leaveBtn {
+      background: #dc2626;
+    }
+
+    #status {
+      text-align: center;
+      color: #4ade80;
+      margin: 20px;
+    }
+
+    #videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .video-box {
+      background: #374151;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: black;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .local {
+      max-width: 350px;
+      margin: 20px auto;
+    }
+#chatPanel {
+  margin-top: 20px;
+  background: #374151;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+#messages {
+  height: 250px;
+  overflow-y: auto;
+  background: #1f2937;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.chat-controls {
+  display: flex;
+  gap: 10px;
+}
+
+#chatInput {
+  flex: 1;
+}
+
+.chat-message {
+  margin-bottom: 8px;
+}
+  </style>
+</head>
+
+<body>
+
+  <h1>Mediasoup - Videoconferencia</h1>
+
+  <div class="controls">
+    <input id="name" placeholder="Tu nombre">
+    <input id="room" placeholder="Nombre de la sala" value="sala1">
+
+    <button id="joinBtn">Entrar a la sala</button>
+    <button id="leaveBtn" disabled>Salir</button>
+  </div>
+
+  <p id="status">Esperando conexión...</p>
+
+  <h2>Mi cámara</h2>
+
+  <div class="video-box local">
+    <video id="localVideo" autoplay muted playsinline></video>
+    <p>Yo</p>
+  </div>
+
+  <div class="controls">
+    <button id="micBtn" disabled>Silenciar micrófono</button>
+    <button id="cameraBtn" disabled>Apagar cámara</button>
+  </div>
+
+<h2>Otros participantes</h2>
+
+<div id="videos"></div>
+
+<h2>Chat</h2>
+
+<div id="chatPanel">
+
+  <div id="messages"></div>
+
+  <div class="chat-controls">
+    <input id="chatInput" placeholder="Escribe un mensaje">
+    <button id="sendBtn">Enviar</button>
+  </div>
+
+</div>
+
+<script type="module" src="/main.js"></script>
+
+</body>
+</html>
